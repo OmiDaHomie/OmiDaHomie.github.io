@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+  <rect width="24" height="24" rx="3" fill="#202421"/>
+  <rect x="1" y="1" width="22" height="22" rx="2" fill="#1c211e"/>
+  <!-- Soft sage aura -->
+  <rect x="6" y="5" width="12" height="10" fill="#253b2c" fill-opacity="0.55"/>
+  <!-- Terracotta pot -->
+  <rect x="8" y="15" width="8" height="5" fill="#82533d"/>
+  <rect x="7" y="14" width="10" height="2" fill="#99644b"/>
+  <rect x="9" y="16" width="2" height="3" fill="#99644b"/>
+  <!-- Stems -->
+  <rect x="11" y="10" width="2" height="4" fill="#355943"/>
+  <!-- Left leaf -->
+  <rect x="6" y="8" width="5" height="4" fill="#4f8564"/>
+  <rect x="7" y="9" width="1" height="1" fill="#1c211e"/>
+  <rect x="5" y="9" width="1" height="2" fill="#5b9a74"/>
+  <!-- Right leaf -->
+  <rect x="13" y="7" width="5" height="5" fill="#5b9a74"/>
+  <rect x="16" y="9" width="1" height="1" fill="#1c211e"/>
+  <rect x="18" y="8" width="1" height="2" fill="#7ec29a"/>
+  <!-- Top leaf -->
+  <rect x="9" y="4" width="6" height="4" fill="#6fb089"/>
+  <rect x="11" y="5" width="1" height="1" fill="#1c211e"/>
+  <rect x="10" y="3" width="4" height="1" fill="#7ec29a"/>
+</svg>
