@@ -2,7 +2,7 @@
  * Portfolio configuration — update YOUR_USERNAME once and all links update automatically.
  */
 const PORTFOLIO_CONFIG = {
-  displayName: "Vlad",
+  displayName: "Vlad-Tudor Igna",
   githubUsername: "OmiDaHomie",
   bio: "I build self-contained, local-first applications across Web, Android, Windows, and P2P game modding — prioritizing clean architecture, zero unnecessary bloat, and thoughtful user experience.",
 };
