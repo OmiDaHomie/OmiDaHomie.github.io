@@ -15,6 +15,7 @@ const PROJECTS = [
     platform: "Web App",
     pillClass: "pill-green",
     repoName: "neuropath",
+    liveUrl: "https://omidahomie.github.io/neuropath/",
     description:
       "An interactive visual learning workspace tailored for ADHD brains — turning dense subjects into navigable knowledge graphs, micro-chunked lessons, and active recall exercises.",
     highlights: [
@@ -22,6 +23,8 @@ const PROJECTS = [
       "Bionic text reader, micro-chunk reader, visual concept cards, and guided learning paths",
       "Starter maps for ADHD Brain Science, AI/ML, Web Dev, Systems Thinking, and Personal Finance",
     ],
+    architecture:
+      "100% client-side BYOK architecture: optional Gemini API keys stay strictly in browser localStorage and are stripped on JSON export, paired with deterministic offline sub-map fallbacks and an SSRF-hardened dev article extractor.",
     stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Lucide Icons"],
     safetyBadge: "100% Client-Side",
   },
@@ -39,6 +42,8 @@ const PROJECTS = [
       "Offline-first persistence with Room database and Jetpack DataStore preferences",
       "Modern Material 3 UI built in Jetpack Compose with MVVM architecture",
     ],
+    architecture:
+      "Chose Android AccessibilityService over polling UsageStatsManager for near-instant foreground app interception with minimal battery impact, backed by local Room + DataStore to work reliably offline.",
     stack: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "AccessibilityService"],
     safetyBadge: "Offline-First",
   },
@@ -56,6 +61,8 @@ const PROJECTS = [
       "Active window & process monitoring via native Win32 API bindings",
       "Dark-mode UI, app selector, blocking overlay, progress view, and unit test suite",
     ],
+    architecture:
+      "Built exclusively on Python's standard library and native Win32 ctypes bindings instead of Electron/PyQt to keep memory footprint tiny and avoid third-party supply-chain bloat, trading richer widget polish for portability.",
     stack: ["Python 3", "Tkinter", "SQLite", "Win32 API", "unittest"],
     safetyBadge: "Zero Dependencies",
   },
@@ -73,6 +80,8 @@ const PROJECTS = [
       "Class selection lockout, anti-recruitment logic, and cross-room sprite persistence",
       "Simultaneous battle entry, party state sync, and deterministic host-authoritative enemy AI",
     ],
+    architecture:
+      "Used WebRTC/PeerJS with room codes to eliminate port-forwarding/Hamachi friction, written in strict ES5 for RPG Maker MV engine compatibility, with host-authoritative combat AI to prevent RNG desyncs between peers.",
     stack: ["JavaScript (ES5)", "WebRTC", "PeerJS", "RPG Maker MV", "PowerShell"],
     safetyBadge: "Mod Patch Only",
   },
@@ -183,18 +192,40 @@ function renderProjects() {
           <ul class="card-highlights">
             ${project.highlights.map((item) => `<li>${item}</li>`).join("")}
           </ul>
+          ${
+            project.architecture
+              ? `<details class="arch-toggle">
+                  <summary>Architecture &amp; Tradeoffs</summary>
+                  <p>${project.architecture}</p>
+                </details>`
+              : ""
+          }
           <div class="pill-row" aria-label="Technologies">
             ${project.stack.map((tech) => `<span class="pill">${tech}</span>`).join("")}
           </div>
           <div class="card-footer">
-            <a
-              class="repo-link"
-              href="${getRepoUrl(project.repoName)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Repository →
-            </a>
+            <div class="footer-links">
+              <a
+                class="repo-link"
+                href="${getRepoUrl(project.repoName)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Repository →
+              </a>
+              ${
+                project.liveUrl
+                  ? `<a
+                      class="live-link"
+                      href="${project.liveUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Demo ↗
+                    </a>`
+                  : ""
+              }
+            </div>
             <span class="safety-tag">${project.safetyBadge}</span>
           </div>
         </div>
