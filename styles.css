@@ -121,6 +121,8 @@ body {
 
 .crumb-icon {
   border-radius: 3px;
+  object-fit: cover;
+  object-position: center 45%;
   image-rendering: pixelated;
 }
 
@@ -239,6 +241,8 @@ body {
   border-radius: 8px;
   border: 1px solid var(--border-strong);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  object-fit: cover;
+  object-position: center 45%;
   image-rendering: pixelated;
   background: #202421;
 }
