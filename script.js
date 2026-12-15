@@ -9,6 +9,25 @@ const PORTFOLIO_CONFIG = {
 
 const PROJECTS = [
   {
+    id: "omi-os",
+    title: "Omi OS",
+    category: "linux",
+    platform: "Linux OS",
+    pillClass: "pill-green",
+    repoName: "omi-os",
+    description:
+      "A custom dark-mode Arch Linux desktop built on Hyprland and Quickshell QML — combining tiling window manager speed with Windows-familiar mouse controls, live visual customization, and a bootable ArchISO build.",
+    highlights: [
+      "Custom Quickshell QML desktop shell (TopBar, Dock, ControlCenter, Spotlight Launcher, Widgets, CheatSheet)",
+      "1-click Auto-Tile ↔ Floating mode switch, Hyprland Studio live sliders, and 3-step Fedora-style installer",
+      "Reproducible mkarchiso live ISO profile, Docker build pipeline, and browser-based interactive desktop simulator",
+    ],
+    architecture:
+      "Quickshell QML controls persist standard Hyprland syntax to runtime.conf via hyprctl so GUI sliders never sacrifice dotfile hackability; telemetry commands run with strict timeouts to keep the shell responsive.",
+    stack: ["Arch Linux", "Hyprland", "Quickshell (QML)", "ArchISO", "Bash / Docker"],
+    safetyBadge: "Open Source ISO",
+  },
+  {
     id: "neuropath",
     title: "NeuroPath",
     category: "web",
@@ -119,6 +138,16 @@ const STACK_GROUPS = [
       { name: "SQLite", role: "Embedded database" },
       { name: "Win32 API (ctypes)", role: "Process monitor" },
       { name: "winreg", role: "Windows integration" },
+    ],
+  },
+  {
+    label: "Linux & Systems",
+    pillClass: "pill-green",
+    items: [
+      { name: "Arch Linux & ArchISO", role: "Bootable live ISO" },
+      { name: "Hyprland", role: "Wayland compositor" },
+      { name: "Quickshell (QML)", role: "Custom desktop shell" },
+      { name: "Bash & Docker", role: "Installer & build pipeline" },
     ],
   },
   {
