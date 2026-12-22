@@ -9,6 +9,25 @@ const PORTFOLIO_CONFIG = {
 
 const PROJECTS = [
   {
+    id: "mochi",
+    title: "Mochi",
+    category: "windows",
+    platform: "Windows + AI",
+    pillClass: "pill-amber",
+    repoName: "mochi",
+    description:
+      "A 100% local private AI desktop companion for Windows + PWA powered by Ollama (qwen3:14b). Unifies chat, SQLite Notes/Ideas/Tasks, local Whisper voice, dual-monitor Live Assist overlay, and 9 themed claymorphic mascot sprites with zero cloud calls.",
+    highlights: [
+      "Dual-monitor capture-proof Live Assist overlay with 4 modes (Observe / Guide / Assist / Act), ghost cursor, and <1ms interruption controller",
+      "Warm PowerShell UI Automation worker, Windows OCR fallback, opt-in local VLM hook, Saved Routines (0-LLM replay), and per-app permission matrix",
+      "Single-port Node + SQLite server, React/Vite PWA, Electron tray app with monitor placement settings, Ctrl+K palette, and 117/117 passing tests + 12/12 eval scenarios",
+    ],
+    architecture:
+      "Runs a single-port Node.js + node:sqlite backend bound to 127.0.0.1 with timing-safe Bearer auth, strict Host/Origin/SSRF guards, permanent password/banking blocklists, and audit-log redaction. Zero continuous LLM polling — screen awareness refreshes only on focus/prompt/action triggers.",
+    stack: ["TypeScript", "React 18", "Electron", "Node / SQLite", "Ollama + Whisper"],
+    safetyBadge: "100% Local AI",
+  },
+  {
     id: "omi-os",
     title: "Omi OS",
     category: "linux",
@@ -138,6 +157,8 @@ const STACK_GROUPS = [
       { name: "SQLite", role: "Embedded database" },
       { name: "Win32 API (ctypes)", role: "Process monitor" },
       { name: "winreg", role: "Windows integration" },
+      { name: "Electron & UI Automation", role: "Desktop companion & overlays" },
+      { name: "Ollama & faster-whisper", role: "100% local LLM & voice" },
     ],
   },
   {
