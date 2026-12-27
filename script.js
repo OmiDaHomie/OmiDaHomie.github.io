@@ -105,25 +105,6 @@ const PROJECTS = [
     stack: ["Python 3", "Tkinter", "SQLite", "Win32 API", "unittest"],
     safetyBadge: "Zero Dependencies",
   },
-  {
-    id: "fear-and-hunger-coop",
-    title: "Fear & Hunger Co-op Mod",
-    category: "modding",
-    platform: "Game Mod",
-    pillClass: "pill-rose",
-    repoName: "fear-and-hunger-coop",
-    description:
-      "A peer-to-peer WebRTC multiplayer co-op mod for Fear & Hunger featuring room-code matchmaking (no VPN/Hamachi required) and host-authoritative combat synchronization.",
-    highlights: [
-      "Zero-config room-code WebRTC networking built with pure ES5 PeerJS",
-      "Class selection lockout, anti-recruitment logic, and cross-room sprite persistence",
-      "Simultaneous battle entry, party state sync, and deterministic host-authoritative enemy AI",
-    ],
-    architecture:
-      "Used WebRTC/PeerJS with room codes to eliminate port-forwarding/Hamachi friction, written in strict ES5 for RPG Maker MV engine compatibility, with host-authoritative combat AI to prevent RNG desyncs between peers.",
-    stack: ["JavaScript (ES5)", "WebRTC", "PeerJS", "RPG Maker MV", "PowerShell"],
-    safetyBadge: "Mod Patch Only",
-  },
 ];
 
 const STACK_GROUPS = [
