@@ -16,14 +16,15 @@ const PROJECTS = [
     pillClass: "pill-amber",
     repoName: "mochi",
     description:
-      "A 100% local private AI desktop companion for Windows + PWA powered by Ollama (qwen3:14b). Unifies chat, SQLite Notes/Ideas/Tasks, local Whisper voice, dual-monitor Live Assist overlay, and 9 themed claymorphic mascot sprites with zero cloud calls.",
+      "A private AI assistant that runs entirely on your own PC through Ollama. Chat, notes, tasks, reminders, voice and Windows control in one app, which also opens on your phone. It has a pixel art mascot in 9 flavours and makes no cloud AI calls.",
     highlights: [
-      "Dual-monitor capture-proof Live Assist overlay with 4 modes (Observe / Guide / Assist / Act), ghost cursor, and <1ms interruption controller",
-      "Warm PowerShell UI Automation worker, Windows OCR fallback, opt-in local VLM hook, Saved Routines (0-LLM replay), and per-app permission matrix",
-      "Single-port Node + SQLite server, React/Vite PWA, Electron tray app with monitor placement settings, Ctrl+K palette, and 117/117 passing tests + 12/12 eval scenarios",
+      "Asks before it acts: each question shows the exact text and the window it goes to, and one emergency stop works on every device",
+      "Mochi Live bar and on-screen guide for a second monitor, with voice control that works from inside a fullscreen game",
+      "Same chats, photos and tasks on PC and phone, a model picker for anything installed in Ollama, and one-click updates",
+      "224 automated tests, including one that types into real Windows windows, plus a click-through of the app in Chrome on every change",
     ],
     architecture:
-      "Runs a single-port Node.js + node:sqlite backend bound to 127.0.0.1 with timing-safe Bearer auth, strict Host/Origin/SSRF guards, permanent password/banking blocklists, and audit-log redaction. Zero continuous LLM polling — screen awareness refreshes only on focus/prompt/action triggers.",
+      "A single Node.js server with built-in SQLite, bound to 127.0.0.1 by default. Every PC and browser action the model asks for passes one gate: kill switch, blocklist for password managers and banks, and an audit log. Text you didn't write, like a web page or email, makes PC actions ask first. Common commands skip the model, so they are instant.",
     stack: ["TypeScript", "React 18", "Electron", "Node / SQLite", "Ollama + Whisper"],
     safetyBadge: "100% Local AI",
   },
