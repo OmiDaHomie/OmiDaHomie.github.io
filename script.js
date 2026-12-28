@@ -1,402 +1,145 @@
-/**
- * Portfolio configuration — update once and all links update automatically.
- */
-const PORTFOLIO_CONFIG = {
-  displayName: "Vlad-Tudor Igna",
-  githubUsername: "OmiDaHomie",
-  bio: "Building calm, local-first software across Web, Android, Windows, and P2P game modding — prioritizing thoughtful UX, clean architecture, and zero unnecessary bloat.",
-};
+const GITHUB = "https://github.com/OmiDaHomie/";
 
 const PROJECTS = [
   {
-    id: "mochi",
-    title: "Mochi",
-    category: "windows",
-    platform: "Windows + AI",
-    pillClass: "pill-amber",
-    repoName: "mochi",
-    description:
-      "A private AI assistant that runs entirely on your own PC through Ollama. Chat, notes, tasks, reminders, voice and Windows control in one app, which also opens on your phone. It has a pixel art mascot in 9 flavours and makes no cloud AI calls.",
-    highlights: [
-      "Asks before it acts: each question shows the exact text and the window it goes to, and one emergency stop works on every device",
-      "Mochi Live bar and on-screen guide for a second monitor, with voice control that works from inside a fullscreen game",
-      "Same chats, photos and tasks on PC and phone, a model picker for anything installed in Ollama, and one-click updates",
-      "224 automated tests, including one that types into real Windows windows, plus a click-through of the app in Chrome on every change",
+    id: "mochi", title: "Mochi", kind: "windows", platform: "Windows and phone", data: "Stays on your PC", layout: "wide", open: true,
+    image: ["mochi.webp", "Mochi's home screen, with its pixel art mascot and today's tasks", 1400, 902],
+    phoneImage: "mochi-phone.webp",
+    description: "An AI assistant that runs on your own PC through Ollama. Chat, notes, tasks, reminders, voice and Windows control in one app, which also opens on your phone.",
+    points: [
+      "Before it acts, it shows the exact text and the window it goes to",
+      "One emergency stop works on every device",
+      "Same chats, photos and tasks on PC and phone",
+      "224 automated tests, one of which types into real Windows windows",
     ],
-    architecture:
-      "A single Node.js server with built-in SQLite, bound to 127.0.0.1 by default. Every PC and browser action the model asks for passes one gate: kill switch, blocklist for password managers and banks, and an audit log. Text you didn't write, like a web page or email, makes PC actions ask first. Common commands skip the model, so they are instant.",
-    stack: ["TypeScript", "React 18", "Electron", "Node / SQLite", "Ollama + Whisper"],
-    safetyBadge: "100% Local AI",
+    how: "A single Node.js server with built-in SQLite, bound to 127.0.0.1 by default. Every PC and browser action the model asks for passes one gate: emergency stop, blocklist for password managers and banks, and an audit log. Text you didn't write, like a web page or email, makes PC actions ask first. Common commands skip the model.",
+    uses: ["TypeScript", "React", "Electron", "SQLite", "Ollama", "Whisper"],
   },
   {
-    id: "omi-os",
-    title: "Omi OS",
-    category: "linux",
-    platform: "Linux OS",
-    pillClass: "pill-green",
-    repoName: "omi-os",
-    description:
-      "A custom dark-mode Arch Linux desktop built on Hyprland and Quickshell QML — combining tiling window manager speed with Windows-familiar mouse controls, live visual customization, and a bootable ArchISO build.",
-    highlights: [
-      "Custom Quickshell QML desktop shell (TopBar, Dock, ControlCenter, Spotlight Launcher, Widgets, CheatSheet)",
-      "1-click Auto-Tile ↔ Floating mode switch, Hyprland Studio live sliders, and 3-step Fedora-style installer",
-      "Reproducible mkarchiso live ISO profile, Docker build pipeline, and browser-based interactive desktop simulator",
+    id: "omi-os", title: "Omi OS", kind: "linux", platform: "Linux", data: "Open source", layout: "half",
+    image: ["omi-os.webp", "The Omi OS desktop, with a terminal, dock, calendar and shortcut list", 1024, 539],
+    description: "An Arch Linux desktop with the speed of a tiling window manager and mouse controls that feel like Windows. It boots from its own ISO.",
+    points: [
+      "Its own top bar, dock, control center, launcher and widgets, built in Quickshell",
+      "One click switches between tiled and floating windows",
+      "Sliders for corners, gaps and blur, and a three-step installer",
     ],
-    architecture:
-      "Quickshell QML controls persist standard Hyprland syntax to runtime.conf via hyprctl so GUI sliders never sacrifice dotfile hackability; telemetry commands run with strict timeouts to keep the shell responsive.",
-    stack: ["Arch Linux", "Hyprland", "Quickshell (QML)", "ArchISO", "Bash / Docker"],
-    safetyBadge: "Open Source ISO",
+    how: "The sliders write normal Hyprland settings to runtime.conf, so you can still edit the files by hand. System readings run with strict timeouts to keep the desktop responsive.",
+    uses: ["Arch Linux", "Hyprland", "Quickshell", "ArchISO", "Bash", "Docker"],
   },
   {
-    id: "neuropath",
-    title: "NeuroPath",
-    category: "web",
-    platform: "Web App",
-    pillClass: "pill-green",
-    repoName: "neuropath",
-    liveUrl: "https://omidahomie.github.io/neuropath/",
-    description:
-      "An interactive visual learning workspace tailored for ADHD brains — turning dense subjects into navigable knowledge graphs, micro-chunked lessons, and active recall exercises.",
-    highlights: [
-      "Interactive Knowledge Graph & Explore Galaxy view with Focus Header and Parking Lot drawer",
-      "Bionic text reader, micro-chunk reader, visual concept cards, and guided learning paths",
-      "Starter maps for ADHD Brain Science, AI/ML, Web Dev, Systems Thinking, and Personal Finance",
+    id: "neuropath", title: "NeuroPath", kind: "web", platform: "Web", data: "Stays in your browser", layout: "half", live: "https://omidahomie.github.io/neuropath/",
+    image: ["neuropath.webp", "A NeuroPath map of machine learning topics, joined by arrows", 1200, 900],
+    description: "A learning space for ADHD brains. It turns a dense subject into a map you can walk through, with short lessons and recall exercises.",
+    points: [
+      "A knowledge map with a parking lot for stray thoughts",
+      "A bionic reader, small reading chunks and visual concept cards",
+      "Starter maps for ADHD science, AI, web development, systems thinking and personal finance",
     ],
-    architecture:
-      "100% client-side BYOK architecture: optional Gemini API keys stay strictly in browser localStorage and are stripped on JSON export, paired with deterministic offline sub-map fallbacks and an SSRF-hardened dev article extractor.",
-    stack: ["React 18", "TypeScript", "Vite", "Tailwind CSS", "Lucide Icons"],
-    safetyBadge: "100% Client-Side",
+    how: "Everything runs in the browser. An optional Gemini key stays in local storage and is removed from exports, and maps still work offline without one.",
+    uses: ["React", "TypeScript", "Vite", "Tailwind CSS"],
   },
   {
-    id: "tasklock-android",
-    title: "TaskLock (Android)",
-    category: "android",
-    platform: "Android",
-    pillClass: "pill-blue",
-    repoName: "tasklock-android",
-    description:
-      "A native Android productivity app that blocks distracting apps via an AccessibilityService until all of your scheduled daily tasks are marked complete.",
-    highlights: [
-      "Real-time foreground app interception using Android AccessibilityService & lock overlay",
-      "Offline-first persistence with Room database and Jetpack DataStore preferences",
-      "Modern Material 3 UI built in Jetpack Compose with MVVM architecture",
+    id: "tasklock-android", title: "TaskLock for Android", kind: "android", platform: "Android", data: "Works offline",
+    description: "Blocks the apps that distract you until today's tasks are done.",
+    points: [
+      "A lock screen appears the moment a blocked app opens",
+      "Tasks and settings are stored on the phone",
+      "Built with Material 3 and Jetpack Compose",
     ],
-    architecture:
-      "Chose Android AccessibilityService over polling UsageStatsManager for near-instant foreground app interception with minimal battery impact, backed by local Room + DataStore to work reliably offline.",
-    stack: ["Kotlin", "Jetpack Compose", "Material 3", "Room", "AccessibilityService"],
-    safetyBadge: "Offline-First",
+    how: "It uses Android's AccessibilityService instead of checking on a timer, so it reacts almost at once and uses little battery.",
+    uses: ["Kotlin", "Jetpack Compose", "Material 3", "Room"],
   },
   {
-    id: "tasklock-desktop",
-    title: "TaskLock Desktop",
-    category: "windows",
-    platform: "Windows",
-    pillClass: "pill-amber",
-    repoName: "tasklock-desktop",
-    description:
-      "A minimalist, dark-mode-first Windows desktop companion that blocks distracting .exe applications until today's tasks are finished — built with zero third-party packages.",
-    highlights: [
-      "Zero external dependencies: pure Python standard library (tkinter, sqlite3, ctypes, winreg)",
-      "Active window & process monitoring via native Win32 API bindings",
-      "Dark-mode UI, app selector, blocking overlay, progress view, and unit test suite",
+    id: "tasklock-desktop", title: "TaskLock for Windows", kind: "windows", platform: "Windows", data: "Works offline",
+    description: "Blocks the programs that distract you until today's tasks are done.",
+    points: [
+      "Only Python's standard library, nothing else to install",
+      "Watches windows and programs through the Windows API",
+      "App picker, blocking screen, progress view and unit tests",
     ],
-    architecture:
-      "Built exclusively on Python's standard library and native Win32 ctypes bindings instead of Electron/PyQt to keep memory footprint tiny and avoid third-party supply-chain bloat, trading richer widget polish for portability.",
-    stack: ["Python 3", "Tkinter", "SQLite", "Win32 API", "unittest"],
-    safetyBadge: "Zero Dependencies",
+    how: "Python's standard library and the Windows API replace Electron or PyQt. That keeps memory use small, at the cost of some polish in the controls.",
+    uses: ["Python 3", "Tkinter", "SQLite", "Win32 API"],
   },
 ];
 
-const STACK_GROUPS = [
-  {
-    label: "Web & UI",
-    pillClass: "pill-green",
-    items: [
-      { name: "React 18", role: "Interactive UI" },
-      { name: "TypeScript", role: "Type-safe frontend" },
-      { name: "Vite", role: "Build & dev server" },
-      { name: "Tailwind CSS", role: "Utility styling" },
-      { name: "HTML5 / CSS3", role: "Semantic web" },
-    ],
-  },
-  {
-    label: "Android",
-    pillClass: "pill-blue",
-    items: [
-      { name: "Kotlin", role: "Primary language" },
-      { name: "Jetpack Compose", role: "Declarative UI" },
-      { name: "Material 3", role: "Design system" },
-      { name: "Room & DataStore", role: "Local storage" },
-      { name: "AccessibilityService", role: "System hooks" },
-    ],
-  },
-  {
-    label: "Windows Desktop",
-    pillClass: "pill-amber",
-    items: [
-      { name: "Python 3", role: "Zero-dep runtime" },
-      { name: "Tkinter", role: "Native desktop UI" },
-      { name: "SQLite", role: "Embedded database" },
-      { name: "Win32 API (ctypes)", role: "Process monitor" },
-      { name: "winreg", role: "Windows integration" },
-      { name: "Electron & UI Automation", role: "Desktop companion & overlays" },
-      { name: "Ollama & faster-whisper", role: "100% local LLM & voice" },
-    ],
-  },
-  {
-    label: "Linux & Systems",
-    pillClass: "pill-green",
-    items: [
-      { name: "Arch Linux & ArchISO", role: "Bootable live ISO" },
-      { name: "Hyprland", role: "Wayland compositor" },
-      { name: "Quickshell (QML)", role: "Custom desktop shell" },
-      { name: "Bash & Docker", role: "Installer & build pipeline" },
-    ],
-  },
-  {
-    label: "Modding & P2P",
-    pillClass: "pill-rose",
-    items: [
-      { name: "JavaScript (ES5/ES6)", role: "Engine scripting" },
-      { name: "WebRTC / PeerJS", role: "Room-code P2P" },
-      { name: "Host-Authoritative Sync", role: "Combat state" },
-      { name: "Git & PowerShell", role: "Packaging & CLI" },
-    ],
-  },
+const TOOLS = [
+  ["Web", "React 18, TypeScript, Vite, Tailwind CSS, HTML and CSS", ["mochi", "neuropath"]],
+  ["Android", "Kotlin, Jetpack Compose, Material 3, Room, DataStore, AccessibilityService", ["tasklock-android"]],
+  ["Windows", "Python 3, Tkinter, SQLite, Win32 API, winreg, Electron, UI Automation, Ollama, faster-whisper", ["mochi", "tasklock-desktop"]],
+  ["Linux", "Arch Linux, ArchISO, Hyprland, Quickshell, Bash, Docker", ["omi-os"]],
+  ["Modding and P2P", "JavaScript, WebRTC, PeerJS, host-authoritative sync, Git, PowerShell", []],
 ];
 
-let currentFilter = "all";
-let currentView = "gallery";
+const FILTERS = [["all", "All"], ["web", "Web"], ["android", "Android"], ["windows", "Windows"], ["linux", "Linux"]];
+let filter = "all";
+const $ = (s) => document.querySelector(s);
+const link = (href, text, label) => `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${text}</a>`;
+const links = (p) =>
+  (p.live ? link(p.live, "Open it", `Open ${p.title}`) : "") + link(GITHUB + p.id, "Code on GitHub", `${p.title} on GitHub`);
 
-function getGithubProfileUrl() {
-  return `https://github.com/${PORTFOLIO_CONFIG.githubUsername}`;
+function card(p) {
+  // On its own after filtering, a project with a picture gets the wide layout
+  const layout = p.image ? (filter === "all" ? p.layout : "wide") : "plain";
+  // Projects without a picture show their points instead
+  const open = p.open || !p.image;
+  const points = `<ul class="points">${p.points.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  const [src, alt, w, h] = p.image || [];
+  const shot = p.image
+    ? `<div class="shot"><picture>${p.phoneImage ? `<source media="(max-width: 820px)" srcset="./assets/${p.phoneImage}">` : ""}<img src="./assets/${src}" alt="${alt}" width="${w}" height="${h}" style="height:${layout === "wide" ? "auto" : "100%"}"></picture></div>`
+    : "";
+  return `<article class="p ${layout}" id="${p.id}">${shot}<div>
+    <p class="where">${p.platform}</p>
+    <h3>${p.title}</h3>
+    <p class="desc">${p.description}</p>
+    ${open ? points : ""}
+    <p class="uses">${p.uses.join(", ")}</p>
+    <div class="foot"><div class="links">${links(p)}</div><details class="more"><summary>How it works</summary>${open ? "" : points}<p>${p.how}</p></details></div>
+  </div></article>`;
 }
 
-function getRepoUrl(repoName) {
-  return `https://github.com/${PORTFOLIO_CONFIG.githubUsername}/${repoName}`;
+function render() {
+  const shown = PROJECTS.filter((p) => filter === "all" || p.kind === filter);
+  $(".filters").innerHTML = FILTERS.map(([id, label]) => `<button type="button" data-filter="${id}" aria-pressed="${id === filter}">${label}</button>`).join("");
+  const plain = shown.filter((p) => !p.image);
+  $("#gallery").innerHTML =
+    shown.filter((p) => p.image).map(card).join("") +
+    (plain.length ? `<div class="panel ${plain.length === 1 ? "one" : ""}">${plain.map(card).join("")}</div>` : "");
+  $("#table").innerHTML = `<table><thead><tr><th>Project</th><th>Runs on</th><th>Built with</th><th>Your data</th><th>Links</th></tr></thead><tbody>${shown
+    .map((p) => `<tr><td>${p.title}</td><td>${p.platform}</td><td>${p.uses.slice(0, 3).join(", ")}</td><td>${p.data}</td><td><div class="links" style="margin:0">${links(p)}</div></td></tr>`)
+    .join("")}</tbody></table>`;
 }
 
-function applyConfig() {
-  document.querySelectorAll('[data-bind="displayName"]').forEach((el) => {
-    el.textContent = PORTFOLIO_CONFIG.displayName;
-  });
-  document.querySelectorAll('[data-bind="bio"]').forEach((el) => {
-    el.textContent = PORTFOLIO_CONFIG.bio;
-  });
-  document.querySelectorAll('[data-bind-href="githubProfileUrl"]').forEach((el) => {
-    el.setAttribute("href", getGithubProfileUrl());
-  });
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
-}
-
-function getFilteredProjects() {
-  return currentFilter === "all"
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.category === currentFilter);
-}
-
-function renderProjects() {
-  const filtered = getFilteredProjects();
-  const countEl = document.getElementById("project-count");
-  if (countEl) countEl.textContent = String(filtered.length);
-
-  const galleryEl = document.getElementById("projects-gallery");
-  const tableWrapEl = document.getElementById("projects-table-wrap");
-  if (!galleryEl || !tableWrapEl) return;
-
-  galleryEl.innerHTML = filtered
-    .map(
-      (project) => `
-      <article class="gallery-card">
-        <div class="card-cover">
-          <span class="card-cover-icon">
-            <span aria-hidden="true">❖</span>
-            <span>${project.repoName}</span>
-          </span>
-          <span class="pill ${project.pillClass}">${project.platform}</span>
-        </div>
-        <div class="card-body">
-          <h3 class="card-title">${project.title}</h3>
-          <p class="card-desc">${project.description}</p>
-          <ul class="card-highlights">
-            ${project.highlights.map((item) => `<li>${item}</li>`).join("")}
-          </ul>
-          ${
-            project.architecture
-              ? `<details class="arch-toggle">
-                  <summary>Architecture &amp; Tradeoffs</summary>
-                  <p>${project.architecture}</p>
-                </details>`
-              : ""
-          }
-          <div class="pill-row" aria-label="Technologies">
-            ${project.stack.map((tech) => `<span class="pill">${tech}</span>`).join("")}
-          </div>
-          <div class="card-footer">
-            <div class="footer-links">
-              <a
-                class="repo-link"
-                href="${getRepoUrl(project.repoName)}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Repository →
-              </a>
-              ${
-                project.liveUrl
-                  ? `<a
-                      class="live-link"
-                      href="${project.liveUrl}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live Demo ↗
-                    </a>`
-                  : ""
-              }
-            </div>
-            <span class="safety-tag">${project.safetyBadge}</span>
-          </div>
-        </div>
-      </article>
-    `
-    )
-    .join("");
-
-  tableWrapEl.innerHTML = `
-    <table class="notion-table">
-      <thead>
-        <tr>
-          <th>Project</th>
-          <th>Platform</th>
-          <th>Stack</th>
-          <th>Privacy</th>
-          <th>Link</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${filtered
-          .map(
-            (project) => `
-          <tr>
-            <td><span class="table-project-name">${project.title}</span></td>
-            <td><span class="pill ${project.pillClass}">${project.platform}</span></td>
-            <td>
-              <div class="pill-row">
-                ${project.stack.slice(0, 3).map((t) => `<span class="pill">${t}</span>`).join("")}
-              </div>
-            </td>
-            <td><span class="safety-tag">${project.safetyBadge}</span></td>
-            <td>
-              <a
-                class="repo-link"
-                href="${getRepoUrl(project.repoName)}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Repo ↗
-              </a>
-            </td>
-          </tr>
-        `
-          )
-          .join("")}
-      </tbody>
-    </table>
-  `;
-
-  if (currentView === "gallery") {
-    galleryEl.classList.remove("is-hidden");
-    tableWrapEl.classList.add("is-hidden");
-  } else {
-    galleryEl.classList.add("is-hidden");
-    tableWrapEl.classList.remove("is-hidden");
-  }
-}
-
-function renderStackGroups() {
-  const container = document.getElementById("stack-groups");
-  if (!container) return;
-
-  container.innerHTML = STACK_GROUPS.map(
-    (group) => `
-    <details class="stack-group" open>
-      <summary>
-        <span class="pill ${group.pillClass}">${group.label}</span>
-        <span class="group-count">${group.items.length}</span>
-      </summary>
-      <ul class="stack-items">
-        ${group.items
-          .map(
-            (item) => `
-          <li>
-            <span class="stack-item-name">
-              <span class="stack-item-dot" aria-hidden="true"></span>
-              <span>${item.name}</span>
-            </span>
-            <span class="stack-item-role">${item.role}</span>
-          </li>
-        `
-          )
-          .join("")}
-      </ul>
-    </details>
-  `
-  ).join("");
-}
-
-function initControls() {
-  document.querySelectorAll(".filter-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".filter-tab").forEach((b) => {
-        b.classList.remove("is-active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-selected", "true");
-      currentFilter = btn.dataset.filter || "all";
-      renderProjects();
-    });
-  });
-
-  document.querySelectorAll(".view-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".view-tab").forEach((b) => {
-        b.classList.remove("is-active");
-        b.setAttribute("aria-pressed", "false");
-      });
-      btn.classList.add("is-active");
-      btn.setAttribute("aria-pressed", "true");
-      currentView = btn.dataset.view || "gallery";
-      renderProjects();
-    });
-  });
-}
-
-function initTheme() {
-  const root = document.documentElement;
-  const saved = localStorage.getItem("portfolio-theme");
-  if (saved === "light" || saved === "dark") {
-    root.setAttribute("data-theme", saved);
-  }
-
-  const toggle = document.getElementById("theme-toggle");
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("portfolio-theme", next);
-    });
-  }
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  applyConfig();
-  renderProjects();
-  renderStackGroups();
-  initControls();
-  initTheme();
+$(".filters").addEventListener("click", (e) => {
+  const id = e.target.closest("button")?.dataset.filter;
+  if (!id) return;
+  filter = id;
+  render();
+  $(`[data-filter="${id}"]`).focus();
 });
+document.querySelectorAll("[data-view]").forEach((b) =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("#gallery").hidden = b.dataset.view !== "gallery";
+    $("#table").hidden = b.dataset.view !== "table";
+  }),
+);
+
+$("#tool-list").innerHTML = TOOLS.map(([name, items, used]) => {
+  const names = used.map((id) => `<a href="#${id}">${PROJECTS.find((p) => p.id === id).title}</a>`).join(", ");
+  return `<div><dt>${name}</dt><dd>${items}</dd>${names ? `<dd class="in">In ${names}</dd>` : ""}</div>`;
+}).join("");
+
+const store = { get: () => { try { return localStorage.getItem("portfolio-theme"); } catch { return null; } }, set: (v) => { try { localStorage.setItem("portfolio-theme", v); } catch { /* private window */ } } };
+const setTheme = (t) => {
+  document.documentElement.dataset.theme = t;
+  $("#theme").setAttribute("aria-label", `Switch to ${t === "dark" ? "light" : "dark"} theme`);
+};
+if (["light", "dark"].includes(store.get())) setTheme(store.get());
+$("#theme").addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(next);
+  store.set(next);
+});
+$("#year").textContent = new Date().getFullYear();
+render();
