@@ -88,9 +88,9 @@ function card(p) {
   const shot = p.image
     ? `<div class="shot"><picture>${p.phoneImage ? `<source media="(max-width: 820px)" srcset="./assets/${p.phoneImage}">` : ""}<img src="./assets/${src}" alt="${alt}" width="${w}" height="${h}" style="height:${layout === "wide" ? "auto" : "100%"}"></picture></div>`
     : "";
-  return `<article class="p ${layout}" id="${p.id}">${shot}<div>
-    <p class="where">${p.platform}</p>
-    <h3>${p.title}</h3>
+  return `<article class="p ${layout}" id="${p.id}">
+    <div class="title"><h3>${p.title}</h3>${p.image ? `<p class="where">${p.platform}</p>` : ""}</div>
+    ${shot}<div class="text">
     <p class="desc">${p.description}</p>
     ${open ? points : ""}
     <p class="uses">${p.uses.join(", ")}</p>

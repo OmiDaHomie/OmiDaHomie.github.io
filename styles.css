@@ -70,32 +70,36 @@ h1 { font-size: clamp(44px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.02
 
 /* Projects */
 #projects { padding-top: 64px; }
-.head { display: flex; align-items: center; gap: 8px 32px; margin-bottom: 32px; }
+.head { display: flex; align-items: center; gap: 8px 32px; margin-bottom: 48px; }
 .filters, .views { display: flex; gap: 4px; }
 .views { margin-left: auto; margin-right: -12px; }
 .head button { height: 36px; padding: 0 12px; border-radius: 8px; color: var(--soft); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
 .head button:hover { color: var(--text); }
 .head button[aria-pressed="true"] { color: var(--text); background: var(--raised); }
 
-/* Everything below the first project shares one middle line */
+/* Each project reads title, picture, text. Everything shares one middle line */
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px 40px; }
 .p { min-width: 0; }
-.p.wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; }
-.p.wide > div:last-child { display: flex; flex-direction: column; }
-.p.wide .foot { margin-top: auto; padding-top: 16px; }
+.p.wide { grid-column: 1 / -1; }
+.wide .text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: 40px; }
+.wide .text > * { grid-column: 1; }
+.wide .points { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+.wide .points li:first-child { border-top: 0; padding-top: 0; }
+.wide .desc { margin-top: 0; }
 .panel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: var(--surface); border-radius: 16px; }
 .panel .p { padding: 32px 40px 28px; display: flex; flex-direction: column; }
-.panel .p > div { display: flex; flex-direction: column; flex: 1; }
+.panel .text { display: flex; flex-direction: column; flex: 1; }
 .panel .p + .p { border-left: 1px solid var(--line); }
 .panel .foot { margin-top: auto; padding-top: 16px; }
 .panel.one { grid-template-columns: minmax(0, 1fr); }
 .shot { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .shot img { width: 100%; height: 100%; object-fit: cover; }
-.half .shot { aspect-ratio: 1024 / 539; margin-bottom: 20px; }
-.wide .shot { align-self: start; }
+.shot { margin: 16px 0 20px; }
+.half .shot { aspect-ratio: 1024 / 539; }
+.wide .shot { margin-bottom: 24px; }
+.title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
 .where { color: var(--muted); font-size: 14px; line-height: 20px; }
-h3 { font-size: 28px; line-height: 36px; margin-top: 4px; }
-.wide h3 { font-size: 40px; line-height: 48px; }
+h3 { font-size: 28px; line-height: 36px; }
 .desc { margin-top: 8px; color: var(--soft); max-width: 62ch; }
 .points { margin-top: 16px; }
 .points li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 22px; }
@@ -143,15 +147,17 @@ footer a:hover { color: var(--text); }
   .scene { position: static; display: block; width: 100vw; margin: 24px -20px 0; }
   #projects { padding-top: 24px; }
   h2 { font-size: 32px; line-height: 40px; }
-  .head { flex-wrap: wrap; margin-bottom: 20px; }
-  .head .filters { order: 1; flex-basis: 100%; flex-wrap: wrap; margin-left: -12px; }
+  .head { flex-wrap: wrap; margin-bottom: 32px; }
+  .head .filters { order: 1; flex-basis: 100%; flex-wrap: wrap; gap: 0; margin-left: -12px; margin-right: -12px; }
   .head button { height: 44px; padding: 0 12px; }
   .icon-btn { width: 44px; height: 44px; margin-right: -12px; }
   .gallery { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .p.wide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .wide h3, h3 { font-size: 32px; line-height: 40px; }
+  .wide .text { display: block; }
+  .shot, .wide .shot { margin: 12px 0 16px; }
+  .wide .points { margin-top: 16px; }
+  .wide .points li:first-child { border-top: 1px solid var(--line); padding-top: 10px; }
   .foot { margin-top: 4px; }
-  .p.wide .foot, .panel .foot { padding-top: 4px; }
+  .panel .foot { padding-top: 4px; }
   .foot a, .more summary { padding: 10px 0; }
   .panel { grid-template-columns: minmax(0, 1fr); margin-inline: -4px; }
   .panel .p { padding: 24px 20px 16px; }
